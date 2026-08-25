@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治人物综合分析卷宗 · 双人对比</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:      #fbf9f4;
+    --paper-card: #ffffff;
+    --ink:        #23283a;
+    --ink-dim:    #6b7280;
+    --hair:       #e7e3da;
+
+    --lin:        #3d5a80;
+    --lin-dim:    #8ba4c4;
+    --lin-bg:     #eaf1f8;
+
+    --zhang:      #b5533f;
+    --zhang-dim:  #d99e8e;
+    --zhang-bg:   #fbeae6;
+
+    --t-low:      #b5533f;
+    --t-low-bg:   #fbeae6;
+    --t-mid:      #b58a2f;
+    --t-mid-bg:   #faf1e0;
+    --t-high:     #2f7d63;
+    --t-high-bg:  #e5f2ec;
+
+    --radius-s:   4px;
+    --radius-m:   10px;
+    --serif: 'Noto Serif SC', 'Songti SC', serif;
+    --sans:  'Noto Sans SC', 'PingFang SC', sans-serif;
+    --mono:  'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height:1.6;
+    padding: 44px 20px 96px;
+    min-height:100vh;
+  }
+
+  .sheet{ max-width: 980px; margin: 0 auto; }
+
+  .case-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--hair);
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+  }
+  .case-bar span.tag{ color: var(--ink); font-weight:700; }
+
+  h1.page-title{
+    font-family: var(--serif);
+    font-weight:700;
+    font-size: 26px;
+    margin: 0 0 22px;
+    color: var(--ink);
+  }
+  h1.page-title .sub{
+    display:block;
+    font-family: var(--mono);
+    font-size:11.5px;
+    letter-spacing:.14em;
+    color: var(--ink-dim);
+    text-transform:uppercase;
+    margin-top:6px;
+    font-weight:400;
+  }
+
+  /* ---------- overall conclusion (top) ---------- */
+  .verdict{
+    position:relative;
+    background: var(--paper-card);
+    border: 1px solid var(--hair);
+    border-left: 4px solid var(--ink);
+    border-radius: var(--radius-m);
+    padding: 26px 30px;
+    margin-bottom: 26px;
+    box-shadow: 0 1px 2px rgba(35,40,58,.04), 0 14px 30px -22px rgba(35,40,58,.22);
+  }
+  .verdict .eyebrow{
+    font-family: var(--mono);
+    font-size:10.5px;
+    letter-spacing:.16em;
+    color: var(--ink-dim);
+    text-transform:uppercase;
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .verdict .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    border-radius:50%;
+    background: var(--ink);
+    display:inline-block;
+  }
+  .verdict p{
+    font-size: 14.5px;
+    color:#3a3f50;
+    margin:0;
+    max-width: 84ch;
+  }
+  .verdict strong{ color: var(--ink); }
+  .verdict .name-hl-lin{ color: var(--lin); font-weight:700; }
+  .verdict .name-hl-zhang{ color: var(--zhang); font-weight:700; }
+
+  /* ---------- profile pair ---------- */
+  .pair{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+  .profile-card{
+    position:relative;
+    background: var(--paper-card);
+    border: 1px solid var(--hair);
+    border-radius: var(--radius-m);
+    padding: 24px 24px 22px;
+    overflow: hidden;
+  }
+  .profile-card.lin{ border-top: 3px solid var(--lin); }
+  .profile-card.zhang{ border-top: 3px solid var(--zhang); }
+
+  .profile-top{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .avatar{
+    width:52px; height:52px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--serif);
+    font-weight:700;
+    font-size:19px;
+    flex-shrink:0;
+  }
+  .profile-card.lin .avatar{ background: var(--lin-bg); color: var(--lin); border:1px solid var(--lin-dim); }
+  .profile-card.zhang .avatar{ background: var(--zhang-bg); color: var(--zhang); border:1px solid var(--zhang-dim); }
+
+  .name-block .eyebrow{
+    font-family: var(--mono);
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    margin-bottom:3px;
+  }
+  .profile-card.lin .name-block .eyebrow{ color: var(--lin); }
+  .profile-card.zhang .name-block .eyebrow{ color: var(--zhang); }
+  .name-block h2{
+    font-family: var(--serif);
+    font-weight:700;
+    font-size: 21px;
+    margin:0;
+    color: var(--ink);
+  }
+
+  .traits{
+    display:flex; gap:6px; flex-wrap:wrap;
+    margin: 16px 0 14px;
+  }
+  .profile-card.lin .traits span{
+    font-size:11px;
+    padding: 4px 10px;
+    border: 1px solid var(--lin-dim);
+    border-radius: 999px;
+    color: var(--lin);
+    background: var(--lin-bg);
+    font-family: var(--mono);
+  }
+  .profile-card.zhang .traits span{
+    font-size:11px;
+    padding: 4px 10px;
+    border: 1px solid var(--zhang-dim);
+    border-radius: 999px;
+    color: var(--zhang);
+    background: var(--zhang-bg);
+    font-family: var(--mono);
+  }
+
+  .profile-card ul{
+    margin:0; padding-left: 18px;
+    font-size: 12.8px;
+    color:#4a4f61;
+  }
+  .profile-card ul li{ margin-bottom:5px; }
+  .profile-card ul li::marker{ color: var(--ink-dim); }
+
+  /* ---------- legend ---------- */
+  .legend{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    align-items:center;
+    font-family: var(--mono);
+    font-size:11px;
+    color: var(--ink-dim);
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    background: var(--paper-card);
+    border: 1px solid var(--hair);
+    border-radius: var(--radius-s);
+  }
+  .legend .grp{ display:flex; align-items:center; gap:10px; }
+  .legend .swatch{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .legend .ring{ width:11px; height:11px; border-radius:50%; display:inline-block; border:2px solid; background:transparent; }
+
+  /* ---------- section nav ---------- */
+  .section-nav{
+    display:flex;
+    gap:2px;
+    margin: 0 0 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .section-nav button{
+    all:unset;
+    cursor:pointer;
+    font-family: var(--mono);
+    font-size:12px;
+    letter-spacing:.05em;
+    color: var(--ink-dim);
+    padding: 12px 18px 13px;
+    border-bottom: 2px solid transparent;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .section-nav button:hover{ color: var(--ink); }
+  .section-nav button.active{
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+    font-weight:700;
+  }
+
+  .panel{ display:none; padding-top: 22px; }
+  .panel.active{ display:block; animation: fade .35s ease; }
+  @keyframes fade{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;} }
+
+  .panel-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom: 14px;
+  }
+  .panel-head h3{
+    font-family: var(--serif);
+    font-size:18px;
+    font-weight:700;
+    margin:0;
+    color: var(--ink);
+  }
+  .panel-head .panel-note{
+    font-size:11px;
+    color: var(--ink-dim);
+    font-family: var(--mono);
+  }
+
+  /* ---------- metric row ---------- */
+  .metric{
+    padding: 20px 0;
+    border-top: 1px solid var(--hair);
+  }
+  .metric:first-of-type{ border-top:none; }
+
+  .metric-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom: 14px;
+    flex-wrap:wrap;
+  }
+  .metric-name{
+    font-size:15px;
+    font-weight:500;
+    color:var(--ink);
+    flex-shrink:0;
+  }
+  .diff-badge{
+    font-family: var(--mono);
+    font-size:10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing:.03em;
+    flex-shrink:0;
+    color: var(--ink-dim);
+    background: var(--paper);
+    border: 1px solid var(--hair);
+  }
+  .diff-badge.strong{ color:#8a4a1f; background:#faf1e0; border-color:#e6c98a; }
+
+  .score-inline{
+    margin-left:auto;
+    display:flex;
+    gap:14px;
+    font-family: var(--mono);
+    font-size:12px;
+  }
+  .score-inline .s-lin{ color: var(--lin); }
+  .score-inline .s-zhang{ color: var(--zhang); }
+
+  /* dual slider */
+  .slider-wrap{
+    position:relative;
+    padding: 10px 0 24px;
+  }
+  .slider-track{
+    position:relative;
+    height:8px;
+    border-radius: 999px;
+    background: linear-gradient(to right,
+      var(--t-low-bg) 0%, var(--t-low-bg) 60%,
+      var(--t-mid-bg) 60%, var(--t-mid-bg) 80%,
+      var(--t-high-bg) 80%, var(--t-high-bg) 100%);
+    border: 1px solid var(--hair);
+  }
+  .slider-track::before, .slider-track::after{
+    content:"";
+    position:absolute; top:-2px; bottom:-2px; width:1px;
+    background: rgba(35,40,58,.15);
+  }
+  .slider-track::before{ left:60%; }
+  .slider-track::after{ left:80%; }
+
+  .marker{
+    position:absolute;
+    top:50%;
+    width:18px; height:18px;
+    transform: translate(-50%,-50%);
+    border-radius:50%;
+    cursor:pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 1px 3px rgba(35,40,58,.25);
+    z-index:2;
+  }
+  .marker.person-lin{ background: var(--lin); border: 2px solid var(--paper-card); }
+  .marker.person-zhang{ background: var(--zhang); border: 2px solid var(--paper-card); }
+  .marker.row-top{ margin-top:-9px; }
+  .marker.row-bottom{ margin-top:9px; }
+  .marker:hover, .marker:focus-visible{
+    transform: translate(-50%,-50%) scale(1.25);
+    z-index:3;
+  }
+
+  .scale-labels{
+    display:flex; justify-content:space-between;
+    margin-top:10px;
+    font-family: var(--mono);
+    font-size:10px;
+    color: var(--ink-dim);
+    letter-spacing:.05em;
+  }
+
+  .tooltip{
+    position:absolute;
+    bottom: calc(100% + 12px);
+    left:50%;
+    transform: translateX(-50%) translateY(4px);
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-s);
+    padding: 9px 12px;
+    width: 200px;
+    font-size:11.5px;
+    color:#f1efe9;
+    line-height:1.5;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity .15s ease, transform .15s ease;
+    z-index:5;
+    box-shadow: 0 10px 30px rgba(35,40,58,.25);
+  }
+  .tooltip::after{
+    content:"";
+    position:absolute; top:100%; left:50%;
+    transform:translateX(-50%);
+    border:6px solid transparent;
+    border-top-color: var(--ink);
+  }
+  .tooltip .tt-name{
+    font-family: var(--mono);
+    font-size:10.5px;
+    letter-spacing:.05em;
+    opacity:.75;
+    display:block;
+    margin-bottom:3px;
+  }
+  .tooltip .tt-score{
+    font-family: var(--mono);
+    font-size:16px;
+    font-weight:700;
+    margin-right:6px;
+  }
+  .tooltip .tt-grade{
+    font-family: var(--mono);
+    font-size:10.5px;
+    padding:1px 6px;
+    border-radius:3px;
+  }
+  .marker:hover + .tooltip,
+  .marker:focus-visible + .tooltip{
+    opacity:1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .metric-desc{
+    font-size:12.8px;
+    color: var(--ink-dim);
+    max-width: 78ch;
+  }
+
+  footer{
+    max-width:980px;
+    margin: 44px auto 0;
+    font-family: var(--mono);
+    font-size:10.5px;
+    color: var(--ink-dim);
+    letter-spacing:.06em;
+    text-align:center;
+    border-top:1px solid var(--hair);
+    padding-top:18px;
+  }
+
+  @media (max-width: 700px){
+    body{ padding: 26px 14px 70px; }
+    .pair{ grid-template-columns: 1fr; }
+    .profile-card{ padding:20px 18px 18px; }
+    .score-inline{ display:none; }
+    .tooltip{ width: 170px; }
+    .legend{ font-size:10px; gap:14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <div class="case-bar" style="justify-content:flex-end;">
+    <span>AI 综合分析 · 多份历史报告聚合对比</span>
+  </div>
+
+  <h1 class="page-title">政治人物综合分析卷宗
+    <span class="sub">Dual-subject comparative analysis · 林志蔚 vs 张文杰</span>
+  </h1>
+
+  <!-- ===================== 整体结论（页面顶部） ===================== -->
+  <div class="verdict">
+    <div class="eyebrow">整体结论 · Overall Verdict</div>
+    <p>
+      两人的自我呈现能力总体接近，差异主要不在于是否有立场或是否能够表达，而在于表达控制和社会反馈结果。
+      <span class="name-hl-lin">林志蔚</span>更像一名专业、稳健的政策型政治人物，擅长通过清晰论证、克制表达和制度内监督建立可信度，
+      其本人定位、宣传形象和公众认知之间形成了较完整的闭环。
+      <span class="name-hl-zhang">张文杰</span>更像一名直接、强硬、关注具体社会问题的质询型政治人物，具有鲜明立场和较强议题推动意愿，
+      但在压力场景中的措辞和情绪表达容易盖过政策内容，使公众对其成熟度和沟通方式产生争议。
+      因此，两人的核心差异不是政治目标是否清晰，而是<strong>林志蔚更能让公众按照其希望的方式理解自己</strong>，
+      张文杰则存在"希望公众关注问题，但公众更关注其表达方式"的明显影响力偏差。
+    </p>
+  </div>
+
+  <!-- ===================== 双人档案卡 ===================== -->
+  <div class="pair">
+    <div class="profile-card lin">
+      <div class="profile-top">
+        <div class="avatar">林</div>
+        <div class="name-block">
+          <div class="eyebrow">SUBJECT A</div>
+          <h2>林志蔚</h2>
+        </div>
+      </div>
+      <div class="traits">
+        <span>专业理性</span>
+        <span>制度型改革者</span>
+        <span>温和沟通者</span>
+        <span>政策型人物</span>
+      </div>
+      <ul>
+        <li>强调专业治理、制度监督，主张在现有框架内推动改革</li>
+        <li>逻辑结构与表达节奏稳定，即使面对质询也较少偏题</li>
+        <li>专业与生活化表达之间切换自如，形象控制稳定</li>
+      </ul>
+    </div>
+
+    <div class="profile-card zhang">
+      <div class="profile-top">
+        <div class="avatar">张</div>
+        <div class="name-block">
+          <div class="eyebrow">SUBJECT B</div>
+          <h2>张文杰</h2>
+        </div>
+      </div>
+      <div class="traits">
+        <span>务实民生</span>
+        <span>质询型人物</span>
+        <span>表达强硬</span>
+        <span>仍需磨练</span>
+      </div>
+      <ul>
+        <li>强调制度应回应普通人的现实处境，兼顾公平、安全与发展</li>
+        <li>表达直接、更有冲击力，但现场对抗中易转向评价对方</li>
+        <li>压力场景下更容易直接流露不满，形象控制风险较高</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== 图例 ===================== -->
+  <div class="legend">
+    <div class="grp"><span>人物圆点：</span>
+      <span class="swatch" style="background:var(--lin);"></span> 林志蔚
+      <span class="swatch" style="background:var(--zhang); margin-left:6px;"></span> 张文杰
+    </div>
+    <div class="grp"><span>轨道分级背景：</span>
+      <span class="swatch" style="background:var(--t-low);"></span> 低
+      <span class="swatch" style="background:var(--t-mid); margin-left:6px;"></span> 中
+      <span class="swatch" style="background:var(--t-high); margin-left:6px;"></span> 高
+    </div>
+    <div class="grp" style="font-family:var(--sans);">悬停圆点查看具体数值</div>
+  </div>
+
+  <div class="section-nav" role="tablist">
+    <button class="active" data-panel="a" role="tab" aria-selected="true">A · 自我呈现能力</button>
+    <button data-panel="b" role="tab" aria-selected="false">B · 社会认知反馈</button>
+    <button data-panel="c" role="tab" aria-selected="false">C · 主客观一致性</button>
+  </div>
+
+  <section class="panel active" id="panel-a">
+    <div class="panel-head">
+      <h3>自我呈现能力对比</h3>
+      <span class="panel-note">SELF-PRESENTATION</span>
+    </div>
+    <div class="metrics" id="metrics-a"></div>
+  </section>
+
+  <section class="panel" id="panel-b">
+    <div class="panel-head">
+      <h3>社会认知反馈对比</h3>
+      <span class="panel-note">SOCIAL PERCEPTION</span>
+    </div>
+    <div class="metrics" id="metrics-b"></div>
+    <p class="metric-desc" style="margin-top:6px;">说明：争议程度得分越高，表示公开评价中的分歧越明显，不代表人物能力更强或更弱。</p>
+  </section>
+
+  <section class="panel" id="panel-c">
+    <div class="panel-head">
+      <h3>主客观一致性对比</h3>
+      <span class="panel-note">CONSISTENCY</span>
+    </div>
+    <div class="metrics" id="metrics-c"></div>
+    <p class="metric-desc" style="margin-top:6px;">说明：影响力差距得分越高，表示人物希望产生的影响与实际社会反馈之间的偏差越大，不代表其缺少传播影响力。</p>
+  </section>
+
+  <footer>本页面为交互原型 · 数据来源于多份历史分析报告的模型聚合结果 · 悬停滑块圆点查看具体数值</footer>
+</div>
+
+<script>
+  function tier(score){
+    if (score >= 80) return "高";
+    if (score >= 60) return "中";
+    return "低";
+  }
+
+  const DATA = {
+    a: [
+      { name:"立场坚定程度", diff:"差异较小", lin:84, zhang:87,
+        desc:"两人的核心立场都比较明确。林志蔚更强调专业治理、制度监督和在现有框架内推动改革；张文杰更强调制度应回应普通人的现实处境，并在公平、安全和长期发展之间找到平衡。张文杰的表达通常更直接，林志蔚则更加克制。" },
+      { name:"政治目标清晰度", diff:"差异较小", lin:82, zhang:83,
+        desc:"林志蔚主要希望提高政策质量、加强制度问责，并扩大专业人士参与公共事务的空间；张文杰更关注家庭支持、数据安全、产业发展和制度公平。两人的目标都较清楚，但林志蔚更偏政治制度运行，张文杰更偏具体民生和制度问题。" },
+      { name:"说理一致性", diff:"差异较小", lin:83, zhang:82,
+        desc:"两人通常都会先指出问题，再分析制度原因，最后提出改革方向。林志蔚的逻辑结构和表达节奏更稳定，即使面对质询也较少偏离原议题；张文杰在准备充分时说理较完整，但在现场对抗中更容易转向评价对方，影响论述重点。" },
+      { name:"公众沟通力", diff:"差异较小", lin:80, zhang:81,
+        desc:"林志蔚擅长在生活化解释和专业政策论证之间切换，整体表达较稳健；张文杰的语言更直接、更有冲击力，也更容易形成传播记忆点，但强硬措辞有时会使公众忽略其原本讨论的政策问题。" },
+      { name:"形象控制力", diff:"差异较小", lin:82, zhang:80,
+        desc:"林志蔚的专业、理性和温和形象在不同场景中较为稳定；张文杰希望呈现务实、亲民和敢于追问的形象，但在压力场景中更容易直接流露不满。前者的控制更稳定，后者的表达更有个性但风险也更高。" },
+    ],
+    b: [
+      { name:"公众认同度", diff:"差异明显", lin:82, zhang:54,
+        desc:"林志蔚获得的公开评价总体更正面，公众较多认可其专业能力、理性表达和政策基础。张文杰的社会评价更加分化，公众一方面认可其敢于提出问题，另一方面也对其表达方式和政治成熟度存在较多保留。" },
+      { name:"支持认可度", diff:"差异明显", lin:86, zhang:48,
+        desc:"林志蔚的支持主要建立在辩论表现、政策能力和专业背景上，支持者能够清楚说明认可他的原因。张文杰的支持更多集中在敢于追问、关注民生和态度直接，但相关认可较容易受到争议事件影响。" },
+      { name:"争议程度", diff:"差异明显", lin:49, zhang:82,
+        desc:"林志蔚的争议主要围绕具体政策是否现实，例如部分政策被批评为迎合选民，但较少演变为对个人成熟度的质疑。张文杰的争议则更多集中在措辞、态度和现场处理方式，容易从政策讨论扩展为人物形象争议。" },
+      { name:"传播影响力", diff:"差异明显", lin:85, zhang:68,
+        desc:"林志蔚的传播影响主要由电视辩论、清晰观点和稳定人物标签形成，传播内容与其希望建立的专业形象较一致。张文杰也能获得较高关注，但传播焦点经常是冲突、道歉和强硬表达，而不是其政策主张本身。" },
+      { name:"人物标签稳定性", diff:"存在一定差异", lin:88, zhang:76,
+        desc:"林志蔚较稳定地被描述为理性、稳重、专业、表达清楚的政策型人物。张文杰则更多被描述为直接、强硬、鹰派、冲动或仍需磨练，人物标签同样较稳定，但整体更具争议性。" },
+    ],
+    c: [
+      { name:"自我定位与公众认知一致性", diff:"差异明显", lin:86, zhang:54,
+        desc:"林志蔚希望呈现专业、理性、重视政策质量的制度内改革者形象，公众也主要以这些特征认识他。张文杰希望呈现务实、关心民生并敢于推动改革的形象，但公众更容易记住其直接、强硬和冲突性的一面。" },
+      { name:"宣传形象与社会反馈一致性", diff:"差异明显", lin:83, zhang:48,
+        desc:"林志蔚的公开表达、外部评价和稳定人物标签基本能够相互支持。张文杰在本人材料中强调社区、民生和制度改革，但外部讨论经常被国会礼仪、措辞和情绪控制问题占据，使其宣传形象未能完整转化为社会认知。" },
+      { name:"影响力差距", diff:"差异明显", lin:28, zhang:67,
+        desc:"林志蔚希望建立的专业政策型形象已经较明显地转化为公众支持和传播影响，实际效果与目标较接近。张文杰虽然具备引发关注和设置议题的能力，但实际传播结果经常偏向争议和冲突，与其希望推动的政策影响存在较大距离。" },
+    ]
+  };
+
+  function buildMetric(item){
+    const linGrade = tier(item.lin);
+    const zhangGrade = tier(item.zhang);
+    const rowTop = item.lin >= item.zhang ? "lin" : "zhang";
+    const wrap = document.createElement('div');
+    wrap.className = 'metric';
+
+    const diffClass = item.diff === "差异明显" ? "strong" : "";
+
+    wrap.innerHTML = `
+      <div class="metric-head">
+        <span class="metric-name">${item.name}</span>
+        <span class="diff-badge ${diffClass}">${item.diff}</span>
+        <span class="score-inline">
+          <span class="s-lin">林 ${item.lin}</span>
+          <span class="s-zhang">张 ${item.zhang}</span>
+        </span>
+      </div>
+      <div class="slider-wrap">
+        <div class="slider-track">
+          <div class="marker person-lin ${rowTop==='lin' ? 'row-top' : 'row-bottom'}" tabindex="0" style="left:${item.lin}%;"></div>
+          <div class="tooltip" style="left:${item.lin}%;">
+            <span class="tt-name">林志蔚</span>
+            <span class="tt-score">${item.lin}</span><span class="tt-grade tier-${linGrade}" style="background:var(--t-${linGrade==='高'?'high':linGrade==='中'?'mid':'low'}-bg); color:var(--t-${linGrade==='高'?'high':linGrade==='中'?'mid':'low'});">${linGrade}</span>
+          </div>
+          <div class="marker person-zhang ${rowTop==='zhang' ? 'row-top' : 'row-bottom'}" tabindex="0" style="left:${item.zhang}%;"></div>
+          <div class="tooltip" style="left:${item.zhang}%;">
+            <span class="tt-name">张文杰</span>
+            <span class="tt-score">${item.zhang}</span><span class="tt-grade tier-${zhangGrade}" style="background:var(--t-${zhangGrade==='高'?'high':zhangGrade==='中'?'mid':'low'}-bg); color:var(--t-${zhangGrade==='高'?'high':zhangGrade==='中'?'mid':'low'});">${zhangGrade}</span>
+          </div>
+        </div>
+        <div class="scale-labels"><span>0 · 低</span><span>60</span><span>80</span><span>100 · 高</span></div>
+      </div>
+      <p class="metric-desc">${item.desc}</p>
+    `;
+    return wrap;
+  }
+
+  ['a','b','c'].forEach(key=>{
+    const host = document.getElementById('metrics-' + key);
+    DATA[key].forEach(item => host.appendChild(buildMetric(item)));
+  });
+
+  const navButtons = document.querySelectorAll('.section-nav button');
+  navButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      navButtons.forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
